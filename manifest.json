@@ -1,0 +1,18 @@
+{
+  "name": "خضار أليكس - KhodarAlex",
+  "short_name": "KhodarAlex",
+  "description": "الخضروات والفواكه الفريش الطازجة وجاهزة على الطبخ فوراً داخل الإسكندرية",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#2e7d32",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/hR7v24j/bf2ab0af-16bf-47b1-b063-f3bea50a29e0.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

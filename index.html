@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خضار أليكس - KhodarAlex</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2e7d32">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="KhodarAlex">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/hR7v24j/bf2ab0af-16bf-47b1-b063-f3bea50a29e0.jpg">
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/hR7v24j/bf2ab0af-16bf-47b1-b063-f3bea50a29e0.jpg">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary-color: #2e7d32; --accent-color: #1a252f; --bg-color: #f4f7f5; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: var(--bg-color); color: var(--accent-color); padding-bottom: 120px; }
+        
+        header { background: #fff; padding: 25px 15px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-bottom: 4px solid var(--primary-color); }
+        .logo-img { width: 130px; height: 130px; border-radius: 50%; margin-bottom: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); object-fit: cover; }
+        header h1 { font-size: 28px; color: var(--accent-color); font-weight: 800; margin-bottom: 5px; }
+        header .sub-title { font-size: 15px; color: #555; font-weight: bold; }
+
+        .container { max-width: 900px; margin: auto; padding: 15px; }
+
+        .tabs { display: flex; gap: 10px; margin-bottom: 25px; overflow-x: auto; padding-bottom: 8px; }
+        .tab-btn { background: #fff; border: 1px solid #ddd; padding: 12px 24px; border-radius: 25px; cursor: pointer; font-weight: bold; white-space: nowrap; font-size: 14px; transition: all 0.3s; color: #444; }
+        .tab-btn.active { background: var(--primary-color); color: white; border-color: var(--primary-color); box-shadow: 0 4px 12px rgba(46,125,50,0.3); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; }
+        .card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.05); text-align: center; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #eef1ee; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-4px); }
+        
+        .card-icon-box { width: 90px; height: 90px; margin: 0 auto 12px auto; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 50%; box-shadow: 0 4px 8px rgba(0,0,0,0.05); border: 2px solid #e1ebe2; overflow: hidden; }
+        .card-icon-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .p-name { font-weight: bold; font-size: 15px; margin-bottom: 8px; min-height: 44px; display: flex; align-items: center; justify-content: center; color: #2c3e50; line-height: 1.4; }
+        .price { color: var(--primary-color); font-weight: 800; font-size: 18px; margin-bottom: 12px; }
+        .btn-add { background: var(--primary-color); color: white; border: none; padding: 10px; border-radius: 10px; cursor: pointer; font-weight: bold; width: 100%; transition: 0.2s; font-size: 14px; }
+        .btn-add:active { background: var(--accent-color); }
+
+        .cart-section { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); margin-top: 35px; border: 1px solid #e0e0e0; }
+        .cart-section h3 { margin-bottom: 20px; border-bottom: 2px solid #f4f7f6; padding-bottom: 10px; color: var(--primary-color); font-size: 20px; }
+        .cart-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #eee; font-size: 15px; font-weight: 600; }
+        
+        .form-group { margin: 20px 0; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 15px; }
+        .form-group select, .form-group input { width: 100%; padding: 14px; border: 1px solid #ccc; border-radius: 10px; font-size: 16px; background: #fff; margin-bottom: 12px; outline: none; }
+        .form-group select:focus, .form-group input:focus { border-color: var(--primary-color); }
+
+        .total-box { background: #f1f8f3; padding: 18px; border-radius: 12px; margin-top: 20px; font-size: 16px; border: 1px solid #c8e6c9; }
+        .total-line { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+        .final-total { font-size: 22px; font-weight: 800; color: #e67e22; border-top: 2px solid #c8e6c9; padding-top: 10px; margin-top: 8px; }
+
+        .whatsapp-btn { position: fixed; bottom: 20px; left: 20px; right: 20px; background: #25d366; color: white; padding: 16px; text-align: center; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 6px 20px rgba(37,211,102,0.4); z-index: 1000; font-size: 19px; border: none; width: calc(100% - 40px); cursor: pointer; transition: 0.2s; }
+        .whatsapp-btn:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://i.ibb.co/hR7v24j/bf2ab0af-16bf-47b1-b063-f3bea50a29e0.jpg" class="logo-img" alt="KhodarAlex Logo">
+    <h1>خضار أليكس - KhodarAlex</h1>
+    <div class="sub-title">الخضروات والفواكه الفريش الطازجة وجاهزة على الطبخ فوراً</div>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterCat('all')">كل الأصناف</button>
+        <button class="tab-btn" onclick="filterCat('fresh')">خضروات فريش</button>
+        <button class="tab-btn" onclick="filterCat('ready')">خضروات جاهزة للطبخ</button>
+        <button class="tab-btn" onclick="filterCat('fruit')">قسم الفاكهة الفريش</button>
+    </div>
+
+    <div class="grid" id="menu"></div>
+
+    <div class="cart-section">
+        <h3><i class="fas fa-shopping-basket"></i> سلة طلباتك</h3>
+        <div id="cartItems">السلة فارغة، أضف أصنافاً من الأعلى للبدء.</div>
+        
+        <div class="form-group">
+            <label for="regionSelect"><i class="fas fa-map-marker-alt"></i> منطقة التوصيل داخل الإسكندرية (توصيل سريع 20 ج):</label>
+            <select id="regionSelect" onchange="updateTotal()">
+                <option value="">-- اختر منطقتك لتفعيل التوصيل --</option>
+                <option value="المنتزة">المنتزة</option>
+                <option value="المعمورة">المعمورة</option>
+                <option value="العصافرة">العصافرة</option>
+                <option value="سيدي بشر">سيدي بشر</option>
+                <option value="ميامي">ميامي</option>
+                <option value="جليم">جليم</option>
+                <option value="ستانلي">ستانلي</option>
+                <option value="سموحة">سموحة</option>
+                <option value="محرم بك">محرم بك</option>
+                <option value="الشاطبي">الشاطبي</option>
+                <option value="الأزاريطة">الأزاريطة</option>
+                <option value="محطة الرمل">محطة الرمل</option>
+                <option value="بحري والأنفوشي">بحري والأنفوشي</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="payMethod"><i class="fas fa-credit-card"></i> طريقة الدفع المتاحة للطلب:</label>
+            <select id="payMethod">
+                <option value="كاش عند الاستلام">كاش عند الاستلام</option>
+                <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
+                <option value="محفظة إلكترونية (فودافون كاش)">محفظة إلكترونية (فودافون كاش)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <input type="text" id="custName" placeholder="الاسم بالكامل">
+            <input type="text" id="custAddrDetails" placeholder="العنوان بالتفصيل (الشارع / رقم العقار / الدور)">
+        </div>
+
+        <div class="total-box">
+            <div class="total-line"><span>حساب الأصناف:</span> <span><span id="subtotal">0</span> ج.م</span></div>
+            <div class="total-line"><span>خدمة التوصيل:</span> <span><span id="deliveryCost">0</span> ج.م</span></div>
+            <div class="total-line final-total"><span>المجموع الإجمالي:</span> <span><span id="grandTotal">0</span> ج.م</span></div>
+        </div>
+    </div>
+</div>
+
+<button class="whatsapp-btn" onclick="sendOrder()"><i class="fab fa-whatsapp"></i> إرسال الطلب عبر الواتساب</button>
+
+<script>
+    const products = [
+        // 1. قسم الخضروات الفريش
+        { id: 1, name: "طماطم فريش (كيلو)", price: 40, cat: "fresh" },
+        { id: 2, name: "بطاطس تحمير (كيلو)", price: 15, cat: "fresh" },
+        { id: 3, name: "خيار بلدي فريش (كيلو)", price: 25, cat: "fresh" },
+        { id: 4, name: "بصل أحمر (كيلو)", price: 15, cat: "fresh" },
+        { id: 5, name: "بصل أبيض (كيلو)", price: 15, cat: "fresh" },
+        { id: 6, name: "فلفل ألوان (ربع كيلو)", price: 20, cat: "fresh" },
+        { id: 7, name: "فلفل حامي (ربع كيلو)", price: 10, cat: "fresh" },
+        { id: 8, name: "فلفل بارد (ربع كيلو)", price: 10, cat: "fresh" },
+        { id: 9, name: "فلفل كوبي (ربع كيلو)", price: 10, cat: "fresh" },
+        { id: 10, name: "بنجر فريش (كيلو)", price: 15, cat: "fresh" },
+        { id: 11, name: "كوسة فريش (كيلو)", price: 25, cat: "fresh" },
+        { id: 12, name: "ليمون طازج (ربع كيلو)", price: 10, cat: "fresh" },
+        { id: 13, name: "كابوتشا طازجة", price: 20, cat: "fresh" },
+        { id: 14, name: "خس بلدي فريش", price: 15, cat: "fresh" },
+        { id: 15, name: "باذنجان كوبي (كيلو)", price: 20, cat: "fresh" },
+        { id: 16, name: "باذنجان عروس (كيلو)", price: 30, cat: "fresh" },
+        { id: 17, name: "فاصوليا سليمة (كيلو)", price: 35, cat: "fresh" },
+        { id: 18, name: "ورق عنب فريش (ربع كيلو)", price: 25, cat: "fresh" },
+        { id: 19, name: "سبانخ فريش (كيلو)", price: 25, cat: "fresh" },
+        { id: 20, name: "قلقاس طازج", price: 25, cat: "fresh" },
+        { id: 21, name: "ملوخية خضراء (كيلو)", price: 35, cat: "fresh" },
+        { id: 22, name: "جزر طازج (نصف كيلو)", price: 10, cat: "fresh" },
+        { id: 23, name: "قرع طازج (كيلو)", price: 25, cat: "fresh" },
+        { id: 24, name: "مشروم فريش (طبق)", price: 60, cat: "fresh" },
+        { id: 25, name: "خضرة مشكلة (طبق)", price: 10, cat: "fresh" },
+
+        // 2. قسم خضروات جاهزة
+        { id: 26, name: "كرنب مسلوق (طبق)", price: 60, cat: "ready" },
+        { id: 27, name: "كوسة مقورة (طبق)", price: 40, cat: "ready" },
+        { id: 28, name: "باذنجان مقور (طبق)", price: 40, cat: "ready" },
+        { id: 29, name: "فلفل مقور (طبق)", price: 40, cat: "ready" },
+        { id: 30, name: "ورق عنب مسلوق (ربع كيلو)", price: 35, cat: "ready" },
+        { id: 31, name: "قلقاس مقطع (طبق)", price: 30, cat: "ready" },
+        { id: 32, name: "جزر مقطع (طبق)", price: 20, cat: "ready" },
+        { id: 33, name: "كوسة شرائح (طبق)", price: 25, cat: "ready" },
+        { id: 34, name: "بطاطس مقورة (طبق)", price: 30, cat: "ready" },
+        { id: 35, name: "ثوم مفروم (طبق)", price: 40, cat: "ready" },
+        { id: 36, name: "بصل مفروم (طبق)", price: 25, cat: "ready" },
+        { id: 37, name: "بسلة مفصصة (طبق)", price: 45, cat: "ready" },
+        { id: 38, name: "بسلة بالجزر (طبق)", price: 35, cat: "ready" },
+        { id: 39, name: "خضار مشكل (طبق)", price: 35, cat: "ready" },
+        { id: 40, name: "سبانخ جاهزة (طبق)", price: 25, cat: "ready" },
+        { id: 41, name: "فاصوليا مقطعة (طبق)", price: 25, cat: "ready" },
+        { id: 42, name: "بامية زيرو تركي (طبق)", price: 70, cat: "ready" },
+        { id: 43, name: "ملوخية مخروطة (طبق)", price: 30, cat: "ready" },
+        { id: 44, name: "خرشوف (منتصف)", price: 10, cat: "ready" },
+
+        // 3. قسم الفاكهة
+        { id: 45, name: "تفاح أحمر فاخر (كيلو)", price: 95, cat: "fruit" },
+        { id: 46, name: "تفاح أصفر فاخر (كيلو)", price: 95, cat: "fruit" },
+        { id: 47, name: "تفاح مصري (كيلو)", price: 75, cat: "fruit" },
+        { id: 48, name: "تفاح دايت (كيلو)", price: 150, cat: "fruit" },
+        { id: 49, name: "موز بلدي مسكر (كيلو)", price: 45, cat: "fruit" },
+        { id: 50, name: "عنب أسود (نصف كيلو)", price: 50, cat: "fruit" },
+        { id: 51, name: "عنب أحمر (نصف كيلو)", price: 50, cat: "fruit" },
+        { id: 52, name: "بطيخ بلدي (كيلو)", price: 25, cat: "fruit" },
+        { id: 53, name: "برتقال بلدي عصير (كيلو)", price: 25, cat: "fruit" },
+        { id: 54, name: "جوافة فاخرة (كيلو)", price: 60, cat: "fruit" },
+        { id: 55, name: "أناناس شجر مقطع", price: 230, cat: "fruit" },
+        { id: 56, name: "أفوكادو ممتاز (كيلو)", price: 230, cat: "fruit" },
+        { id: 57, name: "كانتالوب حلو (كيلو)", price: 30, cat: "fruit" },
+        { id: 58, name: "شهد حلو (كيلو)", price: 35, cat: "fruit" },
+        { id: 59, name: "خوخ سكري (كيلو)", price: 60, cat: "fruit" },
+        { id: 60, name: "خوخ بلدي (كيلو)", price: 60, cat: "fruit" },
+        { id: 61, name: "مشمش فاخر (كيلو)", price: 90, cat: "fruit" },
+        { id: 62, name: "برقوق فاخر (كيلو)", price: 100, cat: "fruit" },
+        { id: 63, name: "توت فريش (ربع كيلو)", price: 30, cat: "fruit" },
+        { id: 64, name: "توت أبيض (ربع كيلو)", price: 30, cat: "fruit" },
+        { id: 65, name: "بشملة طازجة (كيلو)", price: 70, cat: "fruit" },
+        { id: 66, name: "بشملة بيكو ممتازة", price: 130, cat: "fruit" },
+        { id: 67, name: "كيوي طازج (قطعة)", price: 10, cat: "fruit" }
+    ];
+
+    let cart = [];
+
+    function renderStore(filter = 'all') {
+        const menu = document.getElementById('menu');
+        menu.innerHTML = '';
+        const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+        
+        filtered.forEach(p => {
+            menu.innerHTML += `
+                <div class="card">
+                    <div class="card-icon-box">
+                        <img src="https://i.ibb.co/hR7v24j/bf2ab0af-16bf-47b1-b063-f3bea50a29e0.jpg" alt="KhodarAlex">
+                    </div>
+                    <div class="p-name">${p.name}</div>
+                    <div class="price">${p.price} ج.م</div>
+                    <button class="btn-add" onclick="addToCart(${p.id})">إضافة للسلة</button>
+                </div>
+            `;
+        });
+    }
+
+    function addToCart(id) {
+        const p = products.find(x => x.id === id);
+        cart.push(p);
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const itemsDiv = document.getElementById('cartItems');
+        if(cart.length === 0) {
+            itemsDiv.innerHTML = "السلة فارغة، أضف أصنافاً من الأعلى للبدء.";
+            updateTotal();
+            return;
+        }
+        itemsDiv.innerHTML = cart.map((item, idx) => `
+            <div class="cart-item">
+                <span>${item.name}</span>
+                <span>${item.price} ج.م <i class="fas fa-trash-alt" style="color:#e74c3c; cursor:pointer; margin-right:10px;" onclick="removeFromCart(${idx})"></i></span>
+            </div>
+        `).join('');
+        updateTotal();
+    }
+
+    function removeFromCart(idx) {
+        cart.splice(idx, 1);
+        updateCartUI();
+    }
+
+    function updateTotal() {
+        const subtotal = cart.reduce((sum, p) => sum + p.price, 0);
+        const region = document.getElementById('regionSelect').value;
+        const delivery = region ? 20 : 0; 
+        const grand = subtotal + delivery;
+
+        document.getElementById('subtotal').innerText = subtotal;
+        document.getElementById('deliveryCost').innerText = delivery;
+        document.getElementById('grandTotal').innerText = grand;
+    }
+
+    function sendOrder() {
+        const name = document.getElementById('custName').value;
+        const region = document.getElementById('regionSelect').value;
+        const addr = document.getElementById('custAddrDetails').value;
+        const pay = document.getElementById('payMethod').value;
+
+        if(cart.length === 0) { alert("من فضلك أضف أصناف للسلة أولاً!"); return; }
+        if(!region) { alert("من فضلك اختر منطقة التوصيل!"); return; }
+        if(!name || !addr) { alert("من فضلك أكمل بيانات الاسم والعنوان بالتفصيل!"); return; }
+
+        const itemsText = cart.map(i => `- ${i.name} (${i.price} ج.م)`).join('%0A');
+        const subtotal = document.getElementById('subtotal').innerText;
+        const grand = document.getElementById('grandTotal').innerText;
+
+        const message = `*طلب جديد من موقع خضار أليكس* 🛒%0A%0A` +
+                        `*الاسم:* ${name}%0A` +
+                        `*المنطقة:* ${region}%0A` +
+                        `*العنوان بالتفصيل:* ${addr}%0A` +
+                        `*طريقة الدفع ومكان الحساب:* ${pay}%0A%0A` +
+                        `*الطلبات:*%0A${itemsText}%0A%0A` +
+                        `*حساب المنتجات:* ${subtotal} ج.م%0A` +
+                        `*خدمة التوصيل لأي مكان:* 20 ج.م%0A` +
+                        `*المجموع الإجمالي المطلوب:* ${grand} ج.م`;
+
+        window.open(`https://wa.me/201210359720?text=${message}`);
+    }
+
+    function filterCat(c) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+        renderStore(c);
+    }
+
+    renderStore();
+
+    // تشغيل الـ Service Worker للأبلكيشن التجريبي
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registration failed:', err));
+        });
+    }
+</script>
+</body>
+</html>
